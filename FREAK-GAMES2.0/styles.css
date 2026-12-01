@@ -1,0 +1,427 @@
+:root {
+  --black-bg: #050507;
+  --gray-darkest: #0c0c10;
+  --gray-dark: #16161d;
+  --gray-panel: #1f1e29;
+  --gray-subpanel: #111017;
+  --gray-border: #322f42;
+  --yellow-main: #fde047;
+  --yellow-soft: #fef08a;
+  --lavender-main: #d8b4fe;
+  --lavender-bright: #e9d5ff;
+  --purple-deep: #3b0764;
+  --purple-dark: #4c1d95;
+  --purple-main: #6d28d9;
+  --purple-bright: #7c3aed;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Chakra Petch', sans-serif;
+  background-color: var(--black-bg);
+  color: var(--lavender-bright);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body.page-games,
+body.page-studios {
+  background-color: var(--black-bg);
+}
+
+.hero-title,
+.btn-mid,
+.btn-jugar,
+.game-info-panel h2,
+.studio-info-panel h2,
+.btn-link,
+.logo-label {
+  font-family: 'Silkscreen', monospace;
+  letter-spacing: 0.5px;
+}
+
+/* =========================================
+   SLIDE / BANNER SUPERIOR
+   ========================================= */
+.hero-slide {
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+  padding: 36px 24px;
+  background: linear-gradient(135deg, var(--black-bg) 0%, var(--gray-dark) 55%, var(--purple-deep) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-bottom: 2px solid var(--purple-main);
+}
+
+.hero-png {
+  max-width: 90%;
+  max-height: 260px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.28;
+  position: absolute;
+  transition: opacity 0.5s ease;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 16px 24px;
+}
+
+.hero-title {
+  font-size: clamp(1.9rem, 4.5vw, 3.3rem);
+  font-weight: 700;
+  color: var(--yellow-main);
+  text-shadow: 0 4px 20px rgba(5, 5, 7, 0.9);
+}
+
+/* =========================================
+   BARRA INTERMEDIA
+   ========================================= */
+.mid-bar {
+  width: 100%;
+  background-color: var(--gray-darkest);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-bottom: 2px solid var(--purple-main);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.btn-mid {
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--yellow-main);
+  background-color: var(--purple-main);
+  padding: 11px 26px;
+  border-radius: 8px;
+  border: 1px solid var(--lavender-main);
+  transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.btn-mid:hover {
+  background-color: var(--purple-bright);
+  color: var(--yellow-soft);
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   CAPA INTERMEDIA DE "RUIDO" ARCADE (FONDO -> CONTENIDO)
+   ========================================= */
+.games-container,
+.studios-container {
+  position: relative;
+  isolation: isolate;
+}
+
+.games-container::before,
+.studios-container::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(216, 180, 254, 0.045) 0px,
+      rgba(216, 180, 254, 0.045) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    radial-gradient(
+      rgba(124, 58, 237, 0.16) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to right,
+      rgba(109, 40, 217, 0.06) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(109, 40, 217, 0.06) 1px,
+      transparent 1px
+    );
+  background-size:
+    100% 4px,
+    22px 22px,
+    48px 48px,
+    48px 48px;
+}
+
+/* =========================================
+   PÁGINA 1: JUEGOS (MÁS ANCHO Y MÁS LARGO)
+   ========================================= */
+.games-container {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 68px 36px 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 96px;
+}
+
+.game-row {
+  min-height: 56vh;
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 46px;
+  align-items: center;
+  background-color: var(--gray-dark);
+  padding: 44px;
+  border-radius: 16px;
+  border: 1px solid var(--gray-border);
+}
+
+.game-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+}
+
+.game-png-box {
+  width: 100%;
+  height: auto;
+  padding: 14px;
+  background-color: var(--gray-subpanel);
+  border: 3px solid var(--purple-main);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-png-box img {
+  width: 100%;
+  max-height: 360px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  display: block;
+}
+
+.btn-jugar {
+  width: 100%;
+  padding: 18px 24px;
+  font-size: 17px;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  color: var(--yellow-main);
+  background-color: var(--purple-main);
+  border: 3px solid var(--black-bg);
+  border-radius: 12px;
+  transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.btn-jugar:hover {
+  background-color: var(--purple-bright);
+  color: var(--yellow-soft);
+  transform: translateY(-2px);
+}
+
+.btn-jugar:active {
+  transform: translateY(1px);
+}
+
+.game-info-panel {
+  background-color: var(--gray-panel);
+  color: var(--lavender-bright);
+  border: 1px solid var(--gray-border);
+  border-left: 6px solid var(--yellow-main);
+  border-radius: 12px;
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.game-info-panel h2 {
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--yellow-main);
+  line-height: 1.3;
+}
+
+.game-meta {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--lavender-main);
+}
+
+.game-info-panel p {
+  font-size: 17px;
+  line-height: 1.85;
+  color: var(--lavender-bright);
+}
+
+.game-how-to {
+  margin-top: 10px;
+  padding: 22px 24px;
+  background-color: var(--gray-subpanel);
+  border-radius: 10px;
+  border-left: 3px solid var(--lavender-main);
+  font-size: 15.5px;
+  line-height: 1.78;
+  color: var(--lavender-main);
+}
+
+.game-how-to strong {
+  color: var(--yellow-main);
+}
+
+/* =========================================
+   PÁGINA 2: ESTUDIOS (~2/5 DE PANTALLA POR BLOQUE)
+   ========================================= */
+.studios-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 56px 28px 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 76px;
+}
+
+.studio-row {
+  min-height: 44vh;
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 38px;
+  align-items: start;
+}
+
+.studio-info-panel {
+  background-color: var(--gray-dark);
+  color: var(--lavender-bright);
+  border: 1px solid var(--gray-border);
+  border-left: 6px solid var(--yellow-main);
+  border-radius: 10px;
+  padding: 36px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.studio-info-panel h2 {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--yellow-main);
+  line-height: 1.3;
+}
+
+.studio-info-panel p {
+  font-size: 16px;
+  line-height: 1.78;
+  color: var(--lavender-bright);
+}
+
+.studio-info-panel strong {
+  color: var(--yellow-main);
+}
+
+.dev-list {
+  background-color: var(--gray-subpanel);
+  border: 1px solid var(--gray-border);
+  border-left: 4px solid var(--lavender-main);
+  padding: 20px 22px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--lavender-bright);
+}
+
+.btn-link {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 12px 20px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--yellow-main);
+  background-color: var(--purple-main);
+  border: 1px solid var(--lavender-main);
+  border-radius: 8px;
+  width: fit-content;
+  transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+}
+
+.btn-link:hover {
+  background-color: var(--purple-bright);
+  color: var(--yellow-soft);
+  transform: translateY(-1px);
+}
+
+.studio-logos-right {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+.logo-card {
+  width: 100%;
+  height: auto;
+  background-color: var(--gray-darkest);
+  border: 1px solid var(--purple-main);
+  border-radius: 10px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.logo-card img {
+  width: 100%;
+  max-height: 220px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  display: block;
+}
+
+.logo-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--yellow-main);
+  text-align: center;
+  line-height: 1.4;
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+@media (max-width: 860px) {
+  .game-row,
+  .studio-row {
+    grid-template-columns: 1fr;
+    min-height: auto;
+    padding: 24px;
+    gap: 26px;
+  }
+
+  .game-info-panel,
+  .studio-info-panel {
+    padding: 24px;
+  }
+}
