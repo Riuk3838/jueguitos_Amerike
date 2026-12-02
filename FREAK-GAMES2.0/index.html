@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FREAK-GAMES | Juegos y Estudios</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black-bg: #050507;
+      --gray-darkest: #0c0c10;
+      --gray-dark: #16161d;
+      --gray-panel: #1f1e29;
+      --gray-subpanel: #111017;
+      --gray-border: #322f42;
+      --yellow-main: #fde047;
+      --yellow-soft: #fef08a;
+      --lavender-main: #d8b4fe;
+      --lavender-bright: #e9d5ff;
+      --purple-deep: #3b0764;
+      --purple-dark: #4c1d95;
+      --purple-main: #6d28d9;
+      --purple-bright: #7c3aed;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Chakra Petch', sans-serif;
+      background-color: var(--black-bg);
+      color: var(--lavender-bright);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .hero-title,
+    .btn-mid,
+    .btn-jugar,
+    .game-info-panel h2,
+    .studio-info-panel h2,
+    .btn-link,
+    .logo-label {
+      font-family: 'Silkscreen', monospace;
+      letter-spacing: 0.5px;
+    }
+
+    /* =========================================
+       SLIDE / BANNER SUPERIOR
+       ========================================= */
+    .hero-slide {
+      position: relative;
+      width: 100%;
+      min-height: 300px;
+      padding: 36px 24px;
+      background: linear-gradient(135deg, var(--black-bg) 0%, var(--gray-dark) 55%, var(--purple-deep) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 2px solid var(--purple-main);
+    }
+
+    .hero-png {
+      max-width: 90%;
+      max-height: 260px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      opacity: 0.28;
+      position: absolute;
+      transition: opacity 0.5s ease;
+    }
+
+    .hero-overlay {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 16px 24px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.9rem, 4.5vw, 3.3rem);
+      font-weight: 700;
+      color: var(--yellow-main);
+      text-shadow: 0 4px 20px rgba(5, 5, 7, 0.9);
+    }
+
+    /* =========================================
+       BARRA INTERMEDIA DE NAVEGACIÓN
+       ========================================= */
+    .mid-bar {
+      width: 100%;
+      background-color: var(--gray-darkest);
+      padding: 16px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      border-bottom: 2px solid var(--purple-main);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .btn-mid {
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--yellow-main);
+      background-color: var(--purple-main);
+      padding: 11px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--lavender-main);
+      cursor: pointer;
+      transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-mid:hover,
+    .btn-mid.active {
+      background-color: var(--purple-bright);
+      color: var(--yellow-soft);
+      transform: translateY(-1px);
+      box-shadow: 0 0 14px rgba(216, 180, 254, 0.25);
+    }
+
+    /* =========================================
+       CAPA INTERMEDIA DE "RUIDO" ARCADE
+       ========================================= */
+    .content-wrapper {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .content-wrapper::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(216, 180, 254, 0.045) 0px,
+          rgba(216, 180, 254, 0.045) 1px,
+          transparent 1px,
+          transparent 4px
+        ),
+        radial-gradient(
+          rgba(124, 58, 237, 0.16) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          to right,
+          rgba(109, 40, 217, 0.06) 1px,
+          transparent 1px
+        ),
+        linear-gradient(
+          to bottom,
+          rgba(109, 40, 217, 0.06) 1px,
+          transparent 1px
+        );
+      background-size:
+        100% 4px,
+        22px 22px,
+        48px 48px,
+        48px 48px;
+    }
+
+    .section-hidden {
+      display: none !important;
+    }
+
+    /* =========================================
+       SECCIÓN JUEGOS (MÁS ANCHO Y MÁS LARGO)
+       ========================================= */
+    .games-container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 68px 36px 120px;
+      display: flex;
+      flex-direction: column;
+      gap: 96px;
+    }
+
+    .game-row {
+      min-height: 56vh;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 46px;
+      align-items: center;
+      background-color: var(--gray-dark);
+      padding: 44px;
+      border-radius: 16px;
+      border: 1px solid var(--gray-border);
+    }
+
+    .game-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .game-png-box {
+      width: 100%;
+      height: auto;
+      padding: 14px;
+      background-color: var(--gray-subpanel);
+      border: 3px solid var(--purple-main);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .game-png-box img {
+      width: 100%;
+      max-height: 360px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .btn-jugar {
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 17px;
+      font-weight: 700;
+      text-align: center;
+      text-decoration: none;
+      color: var(--yellow-main);
+      background-color: var(--purple-main);
+      border: 3px solid var(--black-bg);
+      border-radius: 12px;
+      transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .btn-jugar:hover {
+      background-color: var(--purple-bright);
+      color: var(--yellow-soft);
+      transform: translateY(-2px);
+    }
+
+    .btn-jugar:active {
+      transform: translateY(1px);
+    }
+
+    .game-info-panel {
+      background-color: var(--gray-panel);
+      color: var(--lavender-bright);
+      border: 1px solid var(--gray-border);
+      border-left: 6px solid var(--yellow-main);
+      border-radius: 12px;
+      padding: 44px 48px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .game-info-panel h2 {
+      font-size: 25px;
+      font-weight: 700;
+      color: var(--yellow-main);
+      line-height: 1.3;
+    }
+
+    .game-meta {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--lavender-main);
+    }
+
+    .game-info-panel p {
+      font-size: 17px;
+      line-height: 1.85;
+      color: var(--lavender-bright);
+    }
+
+    .game-how-to {
+      margin-top: 10px;
+      padding: 22px 24px;
+      background-color: var(--gray-subpanel);
+      border-radius: 10px;
+      border-left: 3px solid var(--lavender-main);
+      font-size: 15.5px;
+      line-height: 1.78;
+      color: var(--lavender-main);
+    }
+
+    .game-how-to strong {
+      color: var(--yellow-main);
+    }
+
+    /* =========================================
+       SECCIÓN ESTUDIOS
+       ========================================= */
+    .studios-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 56px 28px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 76px;
+    }
+
+    .studio-row {
+      min-height: 44vh;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 38px;
+      align-items: start;
+    }
+
+    .studio-info-panel {
+      background-color: var(--gray-dark);
+      color: var(--lavender-bright);
+      border: 1px solid var(--gray-border);
+      border-left: 6px solid var(--yellow-main);
+      border-radius: 10px;
+      padding: 36px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .studio-info-panel h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--yellow-main);
+      line-height: 1.3;
+    }
+
+    .studio-info-panel p {
+      font-size: 16px;
+      line-height: 1.78;
+      color: var(--lavender-bright);
+    }
+
+    .studio-info-panel strong {
+      color: var(--yellow-main);
+    }
+
+    .dev-list {
+      background-color: var(--gray-subpanel);
+      border: 1px solid var(--gray-border);
+      border-left: 4px solid var(--lavender-main);
+      padding: 20px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      line-height: 1.75;
+      color: var(--lavender-bright);
+    }
+
+    .btn-link {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 12px 20px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--yellow-main);
+      background-color: var(--purple-main);
+      border: 1px solid var(--lavender-main);
+      border-radius: 8px;
+      width: fit-content;
+      transition: background-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+    }
+
+    .btn-link:hover {
+      background-color: var(--purple-bright);
+      color: var(--yellow-soft);
+      transform: translateY(-1px);
+    }
+
+    .studio-logos-right {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+    }
+
+    .logo-card {
+      width: 100%;
+      height: auto;
+      background-color: var(--gray-darkest);
+      border: 1px solid var(--purple-main);
+      border-radius: 10px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .logo-card img {
+      width: 100%;
+      max-height: 220px;
+      height: auto;
+      object-fit: contain;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .logo-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow-main);
+      text-align: center;
+      line-height: 1.4;
+    }
+
+    /* =========================================
+       RESPONSIVE
+       ========================================= */
+    @media (max-width: 860px) {
+      .game-row,
+      .studio-row {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        padding: 24px;
+        gap: 26px;
+      }
+
+      .game-info-panel,
+      .studio-info-panel {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="hero-slide" id="heroSlide">
+    <img src="img/makeitagain-logo.png" alt="PNG FREAK-GAMES" class="hero-png" id="heroImage">
+    <div class="hero-overlay">
+      <h1 class="hero-title">FREAK-GAMES</h1>
+    </div>
+  </header>
+
+  <nav class="mid-bar">
+    <button type="button" class="btn-mid active" id="btnShowGames">Juegos</button>
+    <button type="button" class="btn-mid" id="btnShowStudios">Conoce nuestros estudios</button>
+    <button type="button" class="btn-mid" id="btnShowAll">Ver todo</button>
+  </nav>
+
+  <div class="content-wrapper">
+
+    <!-- =========================================
+         SECCIÓN DE JUEGOS
+         ========================================= -->
+    <main class="games-container" id="gamesSection">
+
+      <!-- 1. Make It Again Bro! -->
+      <article class="game-row">
+        <div class="game-left">
+          <div class="game-png-box">
+            <img src="img/makeitagain-logo.png" alt="Make It Again Bro!">
+          </div>
+          <a href="https://youtu.be/dQw4w9WgXcQ?si=1DALbe4afAXchjdf" target="_blank" rel="noopener noreferrer" class="btn-jugar">Jugar</a>
+        </div>
+        <div class="game-info-panel">
+          <h2>Make It Again Bro!</h2>
+          <div class="game-meta">Género: Juego de ritmo • Estudio: RockLeek Studios</div>
+          <p>
+            ¡El futuro llegó demasiado pronto! Acompaña a El Mimao, un artista del año 2026 que despierta en 1986 sin un peso y con una música completamente desconocida para esa época. Viaja desde Los Ángeles hasta Miami y Knebworth, sigue el ritmo y conquista escenarios en distintas eras.
+          </p>
+          <div class="game-how-to">
+            <strong>Cómo se juega:</strong> Sigue el ritmo de cada pista y supera los desafíos musicales para abrirte paso desde las calles hasta los grandes escenarios.
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. Wandering Card Buckaroo -->
+      <article class="game-row">
+        <div class="game-left">
+          <div class="game-png-box">
+            <img src="img/OMTtitle.png" alt="Wandering Card Buckaroo">
+          </div>
+          <a href="https://youtu.be/dQw4w9WgXcQ?si=1DALbe4afAXchjdf" target="_blank" rel="noopener noreferrer" class="btn-jugar">Jugar</a>
+        </div>
+        <div class="game-info-panel">
+          <h2>Wandering Card Buckaroo</h2>
+          <div class="game-meta">Género: Juego de cartas / RPG por turnos • Estudio: Wandering Card Buckaroo</div>
+          <p>
+            En un pueblo del viejo oeste, reta a tus rivales a intensos duelos de cartas estratégicos. Combina criaturas, objetos y hechizos para sumar la mayor cantidad de puntos en tus zonas de juego y causar daño a tu oponente.
+          </p>
+          <div class="game-how-to">
+            <strong>Cómo se juega:</strong> Recibes 6 cartas al azar por turno y puedes jugar hasta 3 en 5 zonas disponibles (máximo 1 criatura, 1 objeto y 1 hechizo por zona). Al cerrar ambos turnos, la diferencia de puntos define el daño.
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. Abducción Disco -->
+      <article class="game-row">
+        <div class="game-left">
+          <div class="game-png-box">
+            <img src="img/Abducción Disco.png" alt="Abducción Disco">
+          </div>
+          <a href="https://youtu.be/dQw4w9WgXcQ?si=1DALbe4afAXchjdf" target="_blank" rel="noopener noreferrer" class="btn-jugar">Jugar</a>
+        </div>
+        <div class="game-info-panel">
+          <h2>Abducción Disco</h2>
+          <div class="game-meta">Género: Pixel Art / Ritmo • Estudio: Double M Studio</div>
+          <p>
+            Videojuego 2D en pixel art inspirado en la cultura disco de los años 80 y 90. Un humano es abducido por una nave extraterrestre y debe superar diversas pruebas musicales y de ritmo mientras explora el entorno para avanzar.
+          </p>
+          <div class="game-how-to">
+            <strong>Cómo se juega:</strong> Interactúa con los habitantes de la nave y sigue las dinámicas de ritmo para superar cada desafío.
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Chess of Memory -->
+      <article class="game-row">
+        <div class="game-left">
+          <div class="game-png-box">
+            <img src="img/chess-of-memory.png" alt="Chess of Memory">
+          </div>
+          <a href="https://youtu.be/dQw4w9WgXcQ?si=1DALbe4afAXchjdf" target="_blank" rel="noopener noreferrer" class="btn-jugar">Jugar</a>
+        </div>
+        <div class="game-info-panel">
+          <h2>Chess of Memory</h2>
+          <div class="game-meta">Genero: novela visual 2D de puzzles • Estudio: Vongola Entertainment</div>
+          <p>
+            Nuestro protagonista Martínez lobovsky Vlad es atrapado por la familia Lamburgo una familia que gobierno riften nuestro prota deberá encontrar la forma de escapar de la mansión Lamburgo para completar su misión en Ashley's
+          </p>
+          <div class="game-how-to">
+            <strong>Cómo se juega:</strong> Avanza por la historia de la novela visual 2D de puzzles y encuentra la forma de escapar de la mansión Lamburgo para completar tu misión en Ashley's.
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. Glassware (de Double A Indies) -->
+      <article class="game-row">
+        <div class="game-left">
+          <div class="game-png-box">
+            <img src="img/GWicon.png" alt="Glassware">
+          </div>
+          <a href="https://youtu.be/dQw4w9WgXcQ?si=1DALbe4afAXchjdf" target="_blank" rel="noopener noreferrer" class="btn-jugar">Jugar</a>
+        </div>
+        <div class="game-info-panel">
+          <h2>Glassware</h2>
+          <div class="game-meta">Género: Puzzle • Estudio: Double A Indies</div>
+          <p>
+            Inspirado en la época victoriana de Londres, Glassware explora una corta y trágica aventura de exploración y búsqueda de un objeto de suma importancia el cual ha sido arrebatado de nuestrx protagonistx. Con beats de historia serios y sombríos buscamos representar la salud mental vista en una persona con un autoestima sumamente bajo; y teniendo metáforas a la disforia de género, buscamos presentar estos problemas de una manera más tangible a jugadores que no los experimentan personalmente.
+          </p>
+          <div class="game-how-to">
+            <strong>Cómo se juega:</strong> Explora los escenarios inspirados en la época victoriana de Londres y resuelve los puzzles para recuperar el objeto arrebatado.
+          </div>
+        </div>
+      </article>
+
+    </main>
+
+    <!-- =========================================
+         SECCIÓN DE ESTUDIOS
+         ========================================= -->
+    <section class="studios-container section-hidden" id="studiosSection">
+
+      <!-- 1. RockLeek Studios -->
+      <div class="studio-row">
+        <div class="studio-info-panel">
+          <h2>RockLeek Studios — Make It Again Bro!</h2>
+          <p>
+            <strong>Género:</strong> Juego de ritmo.
+          </p>
+          <p>
+            <strong>Historia y concepto:</strong> ¡El futuro llegó demasiado pronto! Acompaña a El Mimao, un artista del año 2026 que despierta en 1986 sin un peso y con una música completamente desconocida para esa época. Tendrá que viajar desde Los Ángeles hasta Miami y Knebworth siguiendo el ritmo y demostrando que su sonido puede conquistar escenarios en distintas eras.
+          </p>
+          <div class="dev-list">
+            <strong>Información del estudio y desarrollo:</strong><br>
+            • <strong>Estudio:</strong> RockLeek Studios<br>
+            • <strong>Proyecto principal:</strong> Make It Again Bro!<br>
+            • <strong>Enfoque:</strong> Experiencia rítmica centrada en el viaje temporal, la identidad musical del protagonista y la conquista de escenarios icónicos.
+          </div>
+          <p>
+            <strong>Cómo se juega:</strong> Sigue el ritmo de cada pista y supera los desafíos musicales para abrirte paso desde las calles hasta los grandes escenarios.
+          </p>
+        </div>
+
+        <div class="studio-logos-right">
+          <div class="logo-card">
+            <img src="img/RockLeek-logo.png" alt="Logo Estudio RockLeek Studios">
+            <span class="logo-label">Logo Estudio — RockLeek Studios</span>
+          </div>
+          <div class="logo-card">
+            <img src="img/makeitagain-logo.png" alt="Logo Juego Make It Again Bro!">
+            <span class="logo-label">Logo Juego — Make It Again Bro!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Wandering Card Buckaroo -->
+      <div class="studio-row">
+        <div class="studio-info-panel">
+          <h2>Wandering Card Buckaroo — One Minute Turn</h2>
+          <p>
+            <strong>Género:</strong> Juego de cartas / RPG por turnos.
+          </p>
+          <p>
+            <strong>Historia y concepto:</strong> En un pueblo del viejo oeste, reta a tus rivales a intensos duelos de cartas estratégicos. Analiza tu mazo, evalúa qué cartas tienes en mano y combínalas según sus tipos y efectos para sumar la mayor cantidad de puntos en tus zonas de juego y causar daño a tu oponente.
+          </p>
+          <div class="dev-list">
+            <strong>Equipo de desarrolladores y roles:</strong><br>
+            • <strong>Erick Hiram Valle Villegas:</strong> Diseño de reglas y sistemas, diseño de UI, Programación • Correo: <code>edomex285@amerike.edu.mx</code><br>
+            • <strong>Iván Díaz Sánchez de Tagle:</strong> Programación de sistemas, Arte • Correo: <code>edomex151@amerike.edu.mx</code><br>
+            • <strong>Jorehl Maximiliano Lino Rivera:</strong> Diseño de personajes y objetos, Arte • Correo: <code>edomex304@amerike.edu.mx</code>
+          </div>
+          <p>
+            <strong>Mecánicas / Cómo se juega:</strong> Al inicio de cada turno recibes 6 cartas al azar y puedes jugar hasta 3 cartas en 5 zonas disponibles (máximo 1 criatura, 1 objeto y 1 hechizo por zona). Al cerrar ambos turnos se calcula la puntuación total de cada jugador y la diferencia define el daño recibido.
+          </p>
+          <p>
+            <strong>Retos enfrentados:</strong> El mayor desafío del equipo fue programar y renderizar todo utilizando únicamente JavaScript y Canvas, un entorno nuevo para ellos que implicó aprender a estructurar lógica, estados y gráficos desde cero.
+          </p>
+        </div>
+
+        <div class="studio-logos-right">
+          <div class="logo-card">
+            <img src="img/OMTlogo.png" alt="Logo Estudio Wandering Card Buckaroo">
+            <span class="logo-label">Logo Estudio — Wandering Card Buckaroo</span>
+          </div>
+          <div class="logo-card">
+            <img src="img/OMTtitle.png" alt="Logo Juego One Minute Turn">
+            <span class="logo-label">Logo Juego — One Minute Turn</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Double M Studio -->
+      <div class="studio-row">
+        <div class="studio-info-panel">
+          <h2>Double M Studio — Abducción Disco</h2>
+          <p>
+            <strong>Género:</strong> Pixel Art / Ritmo.
+          </p>
+          <p>
+            <strong>Historia y concepto:</strong> Videojuego 2D en pixel art inspirado en la cultura disco de los años 80 y 90. Un protagonista humano es abducido por una nave extraterrestre y debe superar diversas pruebas musicales y de ritmo mientras explora el entorno y convive con los habitantes de la nave para poder avanzar.
+          </p>
+          <div class="dev-list">
+            <strong>Equipo de desarrolladores y contacto:</strong><br>
+            • <strong>Mariana A. Reyes:</strong> Desarrollo de videojuegos, programación y diseño • Tel: <code>5621284677</code><br>
+            • <strong>Oscar Michel Ortega Martínez:</strong> Desarrollo de videojuegos y programación • Tel: <code>55 8348 2884</code>
+          </div>
+          <p>
+            <strong>Sobre el estudio y cómo se juega:</strong> Double M Studio es un equipo independiente enfocado en crear experiencias interactivas entretenidas con identidad visual retro. Interactúa con los personajes de la nave y sigue las dinámicas de ritmo para superar cada desafío.
+          </p>
+        </div>
+
+        <div class="studio-logos-right">
+          <div class="logo-card">
+            <img src="img/M&Mstudio.jpg" alt="Logo Estudio Double M Studio">
+            <span class="logo-label">Logo Estudio — Double M Studio</span>
+          </div>
+          <div class="logo-card">
+            <img src="img/Abducción Disco.png" alt="Logo Juego Abducción Disco">
+            <span class="logo-label">Logo Juego — Abducción Disco</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Vongola Entertainment -->
+      <div class="studio-row">
+        <div class="studio-info-panel">
+          <h2>Vongola Entertainment — Chess of Memory</h2>
+          <p>
+            <strong>Genero:</strong> novela visual 2D de puzzles
+          </p>
+          <p>
+            <strong>Historia:</strong> Nuestro protagonista Martínez lobovsky Vlad es atrapado por la familia Lamburgo una familia que gobierno riften nuestro prota deberá encontrar la forma de escapar de la mansión Lamburgo para completar su misión en Ashley's
+          </p>
+          <div class="dev-list">
+            <strong>Equipo y liderazgo del estudio:</strong><br>
+            • <strong>Fundadores / CEOs:</strong> Santiago y Rubén<br>
+            • <strong>Santiago de Yta:</strong> Arte y desarrollo de puzzles<br>
+            • <strong>Rubén Silva Garza:</strong> Desarrollo de código y diseño
+          </div>
+          <p>
+            <strong>Sobre el estudio y cómo se juega:</strong> Vongola Entertainment es un estudio enfocado en crear experiencias visuales narrativas. Avanza por la historia de la novela visual 2D y resuelve los puzzles para escapar de la mansión Lamburgo y cumplir la misión en Ashley's.
+          </p>
+        </div>
+
+        <div class="studio-logos-right">
+          <div class="logo-card">
+            <img src="img/vongola-entertaimer.png" alt="Logo Estudio Vongola Entertainment">
+            <span class="logo-label">Logo Estudio — Vongola Entertainment</span>
+          </div>
+          <div class="logo-card">
+            <img src="img/chess-of-memory.png" alt="Logo Juego Chess of Memory">
+            <span class="logo-label">Logo Juego — Chess of Memory</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5. Double A Indies (Juego: Glassware) -->
+      <div class="studio-row">
+        <div class="studio-info-panel">
+          <h2>Double A Indies — Glassware</h2>
+          <p>
+            <strong>Info estudio:</strong> Somos un equipo pequeño con un gran amor a los videojuegos y muchas historias que contar. Creemos que las historias más contadas son por las que más vale la pena luchar, y son las que queremos representar en nuestros juegos.
+          </p>
+          <p>
+            <strong>Género:</strong> Puzzle
+          </p>
+          <p>
+            <strong>Info Glassware (juego):</strong> Inspirado en la época victoriana de Londres, Glassware explora una corta y trágica aventura de exploración y búsqueda de un objeto de suma importancia el cual ha sido arrebatado de nuestrx protagonistx. Con beats de historia serios y sombríos buscamos representar la salud mental vista en una persona con un autoestima sumamente bajo; y teniendo metáforas a la disforia de género, buscamos presentar estos problemas de una manera más tangible a jugadores que no los experimentan personalmente.
+          </p>
+          <div class="dev-list">
+            <strong>Info equipo y contacto:</strong><br><br>
+            • <strong>Traducción/Testeo:</strong> Mauricio Garfias Arroyo — Contacto: <code>@arroyo_m24</code><br>
+            &nbsp;&nbsp;– Traducción de diálogos y UI<br>
+            &nbsp;&nbsp;– Testeo técnico para arreglo de bugs<br>
+            &nbsp;&nbsp;– Conceptos para layouts de mapas<br><br>
+            • <strong>Dirección Narrativa:</strong> Rían "discount_hoxton" — Contacto: <code>discounthoxton@gmail.com</code> | Discord: <code>discount_hoxton</code><br>
+            &nbsp;&nbsp;– Escritura de guión y personajes<br>
+            &nbsp;&nbsp;– Dirección creativa<br>
+            &nbsp;&nbsp;– Creación de assets<br>
+            &nbsp;&nbsp;– Implementación de niveles<br><br>
+            • <strong>Programación:</strong> Isabella "1zelf" Juárez Luna — Contacto: <code>isabella.juarezl111@gmail.com</code> | GitHub: <code>isab3lla-jl</code><br>
+            &nbsp;&nbsp;– Escritura e implementación de código<br>
+            &nbsp;&nbsp;– Creación de tilemaps<br>
+            &nbsp;&nbsp;– Implementación de estructura modular de capítulos, cutscenes y niveles
+          </div>
+          <a href="https://github.com/isab3lla-jl" target="_blank" rel="noopener noreferrer" class="btn-link">GitHub: isab3lla-jl</a>
+        </div>
+
+        <div class="studio-logos-right">
+          <div class="logo-card">
+            <img src="img/double-indie.png" alt="Logo Estudio Double A Indies">
+            <span class="logo-label">Logo Estudio — Double A Indies</span>
+          </div>
+          <div class="logo-card">
+            <img src="img/GWicon.png" alt="Logo Juego Glassware">
+            <span class="logo-label">Logo Juego — Glassware</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const heroImage = document.getElementById('heroImage');
+      const btnShowGames = document.getElementById('btnShowGames');
+      const btnShowStudios = document.getElementById('btnShowStudios');
+      const btnShowAll = document.getElementById('btnShowAll');
+      const gamesSection = document.getElementById('gamesSection');
+      const studiosSection = document.getElementById('studiosSection');
+
+      const allSlides = [
+        'img/makeitagain-logo.png',
+        'img/OMTtitle.png',
+        'img/Abducción Disco.png',
+        'img/chess-of-memory.png',
+        'img/GWicon.png',
+        'img/RockLeek-logo.png',
+        'img/OMTlogo.png',
+        'img/M&Mstudio.jpg',
+        'img/vongola-entertaimer.png',
+        'img/double-indie.png'
+      ];
+
+      let currentSlide = 0;
+
+      if (heroImage && allSlides.length > 1) {
+        setInterval(() => {
+          heroImage.style.opacity = '0';
+          setTimeout(() => {
+            currentSlide = (currentSlide + 1) % allSlides.length;
+            heroImage.src = allSlides[currentSlide];
+            heroImage.style.opacity = '0.28';
+          }, 400);
+        }, 4000);
+      }
+
+      function setActiveButton(activeBtn) {
+        [btnShowGames, btnShowStudios, btnShowAll].forEach((btn) => {
+          btn.classList.toggle('active', btn === activeBtn);
+        });
+      }
+
+      btnShowGames.addEventListener('click', () => {
+        gamesSection.classList.remove('section-hidden');
+        studiosSection.classList.add('section-hidden');
+        setActiveButton(btnShowGames);
+      });
+
+      btnShowStudios.addEventListener('click', () => {
+        gamesSection.classList.add('section-hidden');
+        studiosSection.classList.remove('section-hidden');
+        setActiveButton(btnShowStudios);
+      });
+
+      btnShowAll.addEventListener('click', () => {
+        gamesSection.classList.remove('section-hidden');
+        studiosSection.classList.remove('section-hidden');
+        setActiveButton(btnShowAll);
+      });
+    });
+  </script>
+</body>
+</html>
